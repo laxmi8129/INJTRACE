@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>InjTrace - RAM Dump Upload</title>
+</head>
+<body>
+
+    <h1>RAM Dump Upload</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('upload_dump') }}"
+          enctype="multipart/form-data">
+
+        <label>Select RAM Dump File:</label>
+
+        <input type="file"
+               name="dump_file"
+               accept=".raw,.dmp,.mem"
+               required>
+
+        <button type="submit">Upload Evidence</button>
+
+    </form>
+
+</body>
+</html>

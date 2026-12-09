@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InjTrace - Investigator Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">InjTrace</h2>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">RAM Dump Analysis</a>
+            <a href="#">Investigation Cases</a>
+            <a href="#">Process Analysis</a>
+            <a href="#">IOC Analysis</a>
+            <a href="#">Investigation Reports</a>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Investigator Dashboard</h1>
+                    <p>Memory Forensics and Process Injection Analysis</p>
+                </div>
+
+                <div class="user-info">
+                    <span>{{ session['name'] }}</span>
+                    <small>Digital Forensic Investigator</small>
+                </div>
+            </header>
+
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+                <h2>Welcome back, {{ session['name'] }}!</h2>
+                <p>
+                    Manage forensic investigations, analyse offline RAM
+                    dumps and examine suspicious process activities.
+                </p>
+            </section>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Total Cases</h3>
+                    <h2>0</h2>
+                    <p>Investigation records</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>RAM Dumps</h3>
+                    <h2>0</h2>
+                    <p>Uploaded memory files</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Analysed Dumps</h3>
+                    <h2>0</h2>
+                    <p>Completed analyses</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Suspicious Findings</h3>
+                    <h2>0</h2>
+                    <p>Items requiring review</p>
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-actions">
+
+                <h2>Investigation Workspace</h2>
+
+                <div class="action-grid">
+
+                    <div class="action-card">
+                        <h3>RAM Dump Upload</h3>
+                        <p>Upload an offline Windows memory dump for forensic examination.</p>
+                        <button type="button">Upload Memory Dump</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Process Analysis</h3>
+                        <p>Examine process information and identify unusual activities.</p>
+                        <button type="button">View Processes</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>IOC Investigation</h3>
+                        <p>Review indicators of compromise extracted during analysis.</p>
+                        <button type="button">View IOCs</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Forensic Reports</h3>
+                        <p>Review investigation findings and generated reports.</p>
+                        <button type="button">View Reports</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

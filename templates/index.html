@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InjTrace | Memory Forensics</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="/" class="brand">INJ<span>TRACE</span><b>»</b></a>
+
+        <nav>
+            <a href="/" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#analysis">Analysis</a>
+            <a href="/login">Login</a>
+        </nav>
+
+        <div class="top-label">MEMORY FORENSICS</div>
+    </header>
+
+    <main class="hero">
+
+        <section class="left-panel">
+
+            <div class="heading">
+                <span class="small-title">DIGITAL FORENSIC INVESTIGATION</span>
+
+                <h1>INJTRACE<span> »</span></h1>
+
+                <p class="description">
+                    Advanced memory forensics and process injection
+                    investigation. Analyse offline Windows memory
+                    dumps and identify suspicious process activities.
+                </p>
+            </div>
+
+            <form class="analysis-form" id="analysis">
+
+                <label class="upload-label" for="memoryFile">
+                    <span>Choose RAM Dump File</span>
+                    <span>⌄</span>
+                </label>
+
+                <input
+                    type="file"
+                    id="memoryFile"
+                    name="memory_file"
+                    accept=".raw,.dmp,.mem,.bin"
+                    required
+                >
+
+                <div class="options-box">
+
+                    <h3>Select Analysis Options:</h3>
+
+                    <label class="option">
+                        <input type="checkbox" name="analysis" value="osinfo">
+                        <span>Operating System Information</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="analysis" value="process">
+                        <span>Process List</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="analysis" value="commands">
+                        <span>Executed Commands</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="analysis" value="network">
+                        <span>Network Connections</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="analysis" value="dll">
+                        <span>Loaded DLL Analysis</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="analysis" value="injection">
+                        <span>Process Injection Indicators</span>
+                    </label>
+
+                    <button type="button" class="execute-btn"
+                    onclick="alert('Analysis functionality will be connected in the next development stage.')">
+                        Execute Analysis
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="right-panel">
+            <div class="visual-frame">
+                <div class="visual-glow"></div>
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+                <div class="orb orb-three"></div>
+
+                <div class="visual-center">
+                    <div class="outer-ring"></div>
+                    <div class="inner-ring"></div>
+                    <div class="core">IT</div>
+                </div>
+
+                <div class="visual-caption">
+                    <span>INJTRACE SECURITY ENGINE</span>
+                    <small>MEMORY ANALYSIS • PROCESS INVESTIGATION</small>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>INJTRACE</span>
+        <span>Memory Forensics & Process Injection Detection System</span>
+        <span>2026–2027</span>
+    </footer>
+
+</body>
+</html>

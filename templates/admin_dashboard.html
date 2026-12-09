@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InjTrace - Administrator Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">InjTrace</h2>
+
+            <p class="sidebar-label">ADMINISTRATION</p>
+
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">User Management</a>
+            <a href="#">Investigation Monitoring</a>
+            <a href="#">System Activity</a>
+            <a href="#">Security Settings</a>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Administrator Dashboard</h1>
+                    <p>Manage and monitor the InjTrace platform</p>
+                </div>
+
+                <div class="user-info">
+                    <span>{{ session['name'] }}</span>
+                    <small>System Administrator</small>
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <h2>Welcome, {{ session['name'] }}!</h2>
+
+                <p>
+                    Monitor system activities, manage user accounts
+                    and oversee digital forensic investigations.
+                </p>
+
+            </section>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Total Users</h3>
+                    <h2>0</h2>
+                    <p>Registered users</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Investigators</h3>
+                    <h2>0</h2>
+                    <p>Investigator accounts</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Analysts</h3>
+                    <h2>0</h2>
+                    <p>Analyst accounts</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Investigation Cases</h3>
+                    <h2>0</h2>
+                    <p>Total case records</p>
+                </div>
+
+            </section>
+
+
+            <!-- ADMIN FUNCTIONS -->
+            <section class="quick-actions">
+
+                <h2>Administration Workspace</h2>
+
+                <div class="action-grid">
+
+                    <div class="action-card">
+                        <h3>User Management</h3>
+                        <p>
+                            View and manage Investigator and Analyst
+                            accounts.
+                        </p>
+                        <button type="button">Manage Users</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Investigation Monitoring</h3>
+                        <p>
+                            Monitor forensic investigations and
+                            analysis activities.
+                        </p>
+                        <button type="button">Monitor Cases</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>System Activity</h3>
+                        <p>
+                            Review user activities and system events.
+                        </p>
+                        <button type="button">View Activities</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Security Management</h3>
+                        <p>
+                            Manage account access and system security.
+                        </p>
+                        <button type="button">Security Settings</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

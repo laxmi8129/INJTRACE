@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InjTrace - Login</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand">INJ<span>TRACE</span><b>»</b></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/login" class="active">Login</a>
+        <a href="/register">Register</a>
+    </nav>
+    <div class="top-label">SECURE ACCESS</div>
+</header>
+
+<main class="auth-container">
+    <div class="auth-card">
+        <h1>Welcome Back</h1>
+        <p>Login to your InjTrace account</p>
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+       <form method="POST" action="{{ url_for('login') }}">
+
+    <input type="email"
+           name="email"
+           placeholder="Email Address"
+           required>
+
+    <input type="password"
+           name="password"
+           placeholder="Password"
+           required>
+
+    <button type="submit">Login</button>
+
+</form>
+        <p class="auth-link">
+            Don't have an account?
+            <a href="/register">Register here</a>
+        </p>
+    </div>
+</main>
+
+</body>
+</html>

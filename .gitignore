@@ -1,0 +1,19 @@
+
+# Python files
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secret information
+.env
+
+# Uploaded forensic evidence
+secure_uploads/
+*.raw
+*.dmp
+*.mem
+
+# Temporary files
+*.log
+.DS_Store

@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InjTrace - Analyst Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">InjTrace</h2>
+
+            <p class="sidebar-label">ANALYST MENU</p>
+
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Analysis Results</a>
+            <a href="#">Process Findings</a>
+            <a href="#">IOC Examination</a>
+            <a href="#">Risk Assessment</a>
+            <a href="#">Investigation Reports</a>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Analyst Dashboard</h1>
+                    <p>Forensic Findings and Threat Intelligence</p>
+                </div>
+
+                <div class="user-info">
+                    <span>{{ session['name'] }}</span>
+                    <small>Security Analyst</small>
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <h2>Welcome, {{ session['name'] }}!</h2>
+
+                <p>
+                    Examine forensic analysis results, investigate
+                    suspicious processes and review indicators
+                    of compromise.
+                </p>
+
+            </section>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Analysis Results</h3>
+                    <h2>0</h2>
+                    <p>Available results</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Suspicious Processes</h3>
+                    <h2>0</h2>
+                    <p>Processes requiring review</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Detected IOCs</h3>
+                    <h2>0</h2>
+                    <p>Indicators identified</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>High Risk Findings</h3>
+                    <h2>0</h2>
+                    <p>Items requiring attention</p>
+                </div>
+
+            </section>
+
+
+            <!-- ANALYST FUNCTIONS -->
+            <section class="quick-actions">
+
+                <h2>Analysis Workspace</h2>
+
+                <div class="action-grid">
+
+                    <div class="action-card">
+                        <h3>Process Findings</h3>
+                        <p>
+                            Examine process information and
+                            suspicious process behaviour.
+                        </p>
+                        <button type="button">Examine Processes</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>IOC Examination</h3>
+                        <p>
+                            Review extracted indicators of
+                            compromise.
+                        </p>
+                        <button type="button">Review IOCs</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Risk Assessment</h3>
+                        <p>
+                            Examine risk levels and supporting
+                            forensic evidence.
+                        </p>
+                        <button type="button">Assess Risks</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Forensic Reports</h3>
+                        <p>
+                            Review investigation summaries and
+                            forensic findings.
+                        </p>
+                        <button type="button">View Reports</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
